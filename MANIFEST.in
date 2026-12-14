@@ -1,0 +1,3 @@
+include docs/kepler.svg
+recursive-include examples *.py *.csv
+recursive-include tests *.py
