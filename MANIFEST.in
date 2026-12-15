@@ -1,3 +1,4 @@
 include docs/kepler.svg
+include docs/benchmark.md docs/recovery.csv
 recursive-include examples *.py *.csv
 recursive-include tests *.py

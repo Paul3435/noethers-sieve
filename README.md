@@ -2,13 +2,15 @@
 
 **Which equations survive a change of orbit?** Give the solver groups of noisy observations. It looks for short expressions that stay nearly constant along each trajectory while taking different values on different trajectories.
 
-One run on synthetic Kepler orbits recovers angular momentum, energy and both components of the eccentricity vector. The search uses NumPy and needs no timestamps, acceleration labels or numerical derivatives.
+On synthetic Kepler orbits, the solver recovered angular momentum, energy and both components of the eccentricity vector on all 20 test splits at a noise standard deviation of 0.001. At 0.0025, energy failed on every split. [Explore the noise benchmark](docs/benchmark.md) or [download the measurements](docs/recovery.csv).
 
 ![Six test orbits and the values of the four learned expressions along them](docs/kepler.svg)
 
 Each color follows one held-out orbit. The left panel shows position. On the right, a horizontal trace means the expression changed little during that orbit. The four strips use separate vertical scales.
 
 ## Try it
+
+The search uses NumPy and needs no timestamps, acceleration labels or numerical derivatives.
 
 From a checkout with Python 3.10 or later, run
 
@@ -18,6 +20,8 @@ noethers-sieve demo kepler --json laws.json --svg orbits.svg
 noethers-sieve demo duffing
 noethers-sieve demo damped
 ```
+
+## One split in detail
 
 The default run trains on 24 trajectories and tests on 12 fresh ones, with 160 samples each. Seeds are 7 and 8. Independent Gaussian noise with standard deviation 0.001 is added to each dimensionless state coordinate before feature construction.
 
